@@ -1,4 +1,272 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Naibo Games</title>
-<style>:root{color-scheme:light dark}body{font:17px/1.6 -apple-system,"Segoe UI",Roboto,sans-serif;max-width:40rem;margin:0 auto;padding:3rem 1.25rem}</style></head>
-<body><h1>Naibo Games</h1><p>Jass – Schieber &amp; Co</p><p><a href="jass/support.html">Hilfe / Support</a> · <a href="jass/privacy.html">Datenschutz / Privacy Policy</a></p></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Naibo Games · Every card game is family</title>
+<meta name="description" content="The world's card games at one table. Jass is live; more games from around the world are coming.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--accent:#B8432C;--deep:#123D30;--cream:#FBF5E9;--ink:#1C2321;--gold:#F2B84B}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);font-family:'Inter',system-ui,sans-serif;color:var(--ink)}
+a{color:#1F5C46}a:hover{color:#163F31}
+h1,h2,h3{font-family:'Fredoka',system-ui,sans-serif;margin:0}p{margin:0}
+.wrap{max-width:1200px;margin:0 auto}
+.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;border:0;border-radius:999px;font-weight:600;font-family:inherit;cursor:pointer}
+.btn:hover{color:#fff;filter:brightness(1.08)}
+.pill{position:absolute;font-size:13px;background:var(--deep);padding:6px 14px;border-radius:999px}
+.route{stroke-dasharray:100;stroke-dashoffset:100;animation:draw 1.4s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.pin{transform-box:fill-box;transform-origin:center;animation:pop .5s ease-out both}
+@keyframes pop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2s ease-out infinite}
+@keyframes pulse{from{transform:scale(1);opacity:.8}to{transform:scale(3.2);opacity:0}}
+.float{animation:float 6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-14px) rotate(var(--r))}}
+.rise{animation:rise .8s ease-out both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.lift{transition:transform .2s ease,box-shadow .2s ease}.lift:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(18,61,48,.14)}
+.deal{animation:deal .45s ease-out both}
+@keyframes deal{from{opacity:0;transform:translateY(-60px) rotate(0)}}
+.tile{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px;border-radius:18px;cursor:pointer;font-family:inherit;text-align:left;width:100%;background:#fff;color:var(--ink);border:2px solid #E4DCC8}
+.tile[aria-pressed="true"]{background:var(--deep);color:var(--cream);border-color:var(--deep)}
+.badge{font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;background:#F4ECDA;color:#5B5547}
+.tile[aria-pressed="true"] .badge{background:#2B5A49;color:var(--cream)}
+.badge.live,.tile[aria-pressed="true"] .badge.live{background:var(--accent);color:#fff}
+h1.hero{font-size:76px;line-height:1;font-weight:700}
+h2.sec{font-size:46px;color:var(--deep)}
+@media (max-width:700px){h1.hero{font-size:46px}h2.sec{font-size:34px}.map-labels{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;stroke-dashoffset:0!important}}
+</style>
+</head>
+<body>
+
+<header style="background:var(--deep);color:var(--cream)">
+<nav aria-label="Main" class="wrap" style="padding:18px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
+<a href="#top" aria-label="Naibo home" style="color:var(--cream);text-decoration:none;font-family:'Fredoka',sans-serif;font-weight:700;font-size:30px">naib<span style="display:inline-block;width:20px;height:26px;border:3px solid var(--gold);border-radius:6px;margin-left:2px;vertical-align:-3px"></span></a>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:28px;font-size:15px">
+<a href="#play" style="color:var(--cream);text-decoration:none">Play</a>
+<a href="#journey" style="color:var(--cream);text-decoration:none">Journey</a>
+<a href="#lost" style="color:var(--cream);text-decoration:none">Lost Tables</a>
+<a href="#play" class="btn" style="padding:11px 20px">Play free</a>
+</div>
+</nav>
+</header>
+
+<main>
+<section id="top" style="background:var(--deep);color:var(--cream);padding:40px 24px 72px;overflow:hidden">
+<div class="wrap" style="display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center">
+<p class="rise" style="font-size:14px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--gold)">The world's card games, one table</p>
+<h1 class="rise hero" style="animation-delay:.1s">Every card game is family.</h1>
+<p class="rise" style="font-size:20px;color:#CFE0D7;animation-delay:.2s">Play in your browser or on your phone. No download needed.</p>
+<div class="rise" style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;animation-delay:.3s">
+<a href="#play" class="btn" style="padding:16px 30px;font-size:17px">Play Jass now</a>
+<a href="#app" style="color:var(--cream);text-decoration:none;padding:14px 28px;border-radius:999px;font-weight:600;font-size:17px;border:2px solid #4C7F6A">Get the app</a>
+</div>
+<div style="position:relative;width:100%;margin-top:24px">
+<img src="assets/map.svg" alt="" width="1200" height="453" style="width:100%;height:auto;display:block">
+<svg viewBox="0 0 1200 453" role="img" aria-label="Map of how playing cards travelled from China through Persia and Egypt to Europe, and on to Switzerland, the Netherlands, the Gulf, South America and Japan" style="position:absolute;inset:0;width:100%;height:100%">
+<g fill="none" stroke="#F2B84B" stroke-width="2.5" stroke-linecap="round">
+<path class="route" pathLength="100" d="M963 146 Q868 108 772 151"/>
+<path class="route" pathLength="100" d="M772 151 Q738 130 704 160" style="animation-delay:.5s"/>
+<path class="route" pathLength="100" d="M772 151 Q826 166 855 219" style="animation-delay:.8s"/>
+<path class="route" pathLength="100" d="M704 160 Q668 120 641 109" style="animation-delay:1s"/>
+<path class="route" pathLength="100" d="M641 109 Q618 108 599 128" style="animation-delay:1.4s"/>
+<path class="route" pathLength="100" d="M641 109 Q722 128 756 178" style="animation-delay:1.8s" opacity=".85"/>
+<path class="route" pathLength="100" d="M599 128 Q470 220 405 375" style="animation-delay:2s"/>
+<path class="route" pathLength="100" d="M599 128 Q820 10 1033 151" style="animation-delay:2.2s"/>
+<path class="route" pathLength="100" d="M625 104 Q614 96 616 85" style="animation-delay:2.4s"/>
+</g>
+<g fill="#F2B84B">
+<circle class="pin" cx="963" cy="146" r="5"/>
+<circle class="pin" cx="772" cy="151" r="5" style="animation-delay:.5s"/>
+<circle class="pin" cx="855" cy="219" r="5" style="animation-delay:1.3s"/>
+<circle class="pin" cx="704" cy="160" r="5" style="animation-delay:1s"/>
+<circle class="pin" cx="641" cy="109" r="4" style="animation-delay:1.4s"/>
+<circle class="pin" cx="599" cy="128" r="4" style="animation-delay:1.8s"/>
+<circle class="pin" cx="756" cy="178" r="5" style="animation-delay:2.6s"/>
+<circle class="pin" cx="405" cy="375" r="5" style="animation-delay:2.8s"/>
+<circle class="pin" cx="1033" cy="151" r="5" style="animation-delay:3s"/>
+<circle class="pin" cx="616" cy="85" r="4" style="animation-delay:3s"/>
+</g>
+<circle class="pulse" cx="625" cy="104" r="6" fill="#B8432C"/>
+<circle cx="625" cy="104" r="6" fill="#B8432C" stroke="#FBF5E9" stroke-width="2"/>
+<g class="map-labels" font-family="Inter, sans-serif" font-size="13" fill="#E6EFE9" font-weight="500">
+<text x="963" y="132" text-anchor="middle">China</text>
+<text x="784" y="140">Persia</text>
+<text x="865" y="234">India</text>
+<text x="704" y="182" text-anchor="middle">Cairo</text>
+<text x="768" y="194">Gulf</text>
+<text x="590" y="146" text-anchor="end">Spain</text>
+<text x="604" y="82" text-anchor="end">Netherlands</text>
+<text x="415" y="392">Buenos Aires</text>
+<text x="1045" y="156">Japan</text>
+<text x="612" y="110" text-anchor="end" fill="#FFFFFF" font-weight="700">Switzerland</text>
+</g>
+</svg>
+<div class="float" style="--r:-8deg;position:absolute;left:4%;bottom:8%;width:64px;height:90px;border-radius:10px;background:var(--cream);border:3px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Fredoka',sans-serif;font-size:26px;color:var(--accent)" aria-hidden="true">A</div>
+<div class="float" style="--r:10deg;position:absolute;right:5%;bottom:14%;width:64px;height:90px;border-radius:10px;background:var(--accent);border:3px solid var(--cream);animation-delay:1.5s" aria-hidden="true"></div>
+</div>
+</div>
+</section>
+
+<section id="play" style="padding:88px 24px">
+<div class="wrap" style="display:flex;flex-direction:column;gap:32px">
+<div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px">
+<h2 class="sec">Play in your browser</h2>
+<p style="font-size:17px;color:#4A544F">Pick a table. Invite friends with a link.</p>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:24px">
+<div id="games" style="flex:1 1 280px;display:flex;flex-direction:column;gap:10px"></div>
+<div style="flex:3 1 560px;min-width:0;background:var(--deep);border-radius:24px;padding:14px">
+<div style="display:flex;align-items:center;gap:8px;padding:4px 8px 14px">
+<span style="width:10px;height:10px;border-radius:50%;background:var(--gold)"></span>
+<span style="width:10px;height:10px;border-radius:50%;background:#4C7F6A"></span>
+<span style="width:10px;height:10px;border-radius:50%;background:#4C7F6A"></span>
+<span id="url" style="margin-left:12px;font-size:13px;color:#9FC2B2">naibogames.com/jass</span>
+</div>
+<div style="background:#1F5C46;border-radius:16px;min-height:380px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:60px 28px;color:var(--cream);text-align:center">
+<span id="seatTop" class="pill" style="top:18px;left:50%;transform:translateX(-50%)"></span>
+<span id="seatLeft" class="pill" style="left:18px;top:50%"></span>
+<span id="seatRight" class="pill" style="right:18px;top:50%"></span>
+<h3 id="gameTitle" style="font-size:40px"></h3>
+<p id="gameMode" style="font-size:16px;color:#CFE0D7"></p>
+<div id="hand" aria-label="Your hand" style="display:none;justify-content:center;height:104px;margin-top:8px"></div>
+<button id="deal" type="button" class="btn" style="padding:14px 28px;font-size:16px">Play as guest</button>
+<a id="notify" class="btn" href="jass/support.html" style="background:transparent;color:var(--cream);border:2px solid var(--cream);padding:12px 26px;font-size:16px;display:none">Notify me</a>
+<span class="pill" style="bottom:18px;left:50%;transform:translateX(-50%);background:var(--cream);color:var(--deep);font-weight:600">You</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="journey" style="background:#F4ECDA;padding:88px 24px">
+<div class="wrap" style="display:flex;flex-direction:column;gap:36px">
+<h2 class="sec">600 years in five stops</h2>
+<ol style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px">
+<li class="lift" style="background:#fff;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:6px"><p style="font-family:'Fredoka',sans-serif;font-size:14px;font-weight:600;color:var(--accent)">01 · China</p><h3 style="font-size:20px">The game of leaves</h3></li>
+<li class="lift" style="background:#fff;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:6px"><p style="font-family:'Fredoka',sans-serif;font-size:14px;font-weight:600;color:var(--accent)">02 · Persia</p><h3 style="font-size:20px">Ganjifa, the treasure</h3></li>
+<li class="lift" style="background:#fff;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:6px;box-shadow:inset 0 0 0 3px var(--gold)"><p style="font-family:'Fredoka',sans-serif;font-size:14px;font-weight:600;color:var(--accent)">03 · Egypt</p><h3 style="font-size:20px">The nāʼib, our name</h3></li>
+<li class="lift" style="background:#fff;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:6px"><p style="font-family:'Fredoka',sans-serif;font-size:14px;font-weight:600;color:var(--accent)">04 · Europe</p><h3 style="font-size:20px">Triumphs become trumps</h3></li>
+<li class="lift" style="background:var(--deep);color:var(--cream);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:6px"><p style="font-family:'Fredoka',sans-serif;font-size:14px;font-weight:600;color:var(--gold)">05 · Your table</p><h3 style="font-size:20px">Jass, Truco, Baloot…</h3></li>
+</ol>
+</div>
+</section>
+
+<section style="padding:88px 24px">
+<div style="max-width:1000px;margin:0 auto;display:flex;flex-wrap:wrap;gap:48px;align-items:center;justify-content:center">
+<svg class="float" style="--r:-4deg" width="200" height="280" viewBox="0 0 260 360" role="img" aria-label="Naib, a friendly living playing card">
+<rect x="10" y="10" width="240" height="340" rx="28" fill="#FFFFFF" stroke="#F2B84B" stroke-width="8"/>
+<rect x="34" y="34" width="192" height="292" rx="16" fill="none" stroke="#1F5C46" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/>
+<circle cx="58" cy="62" r="12" fill="#F2B84B"/>
+<path d="M190 52h24l-4 16a8 8 0 0 1-16 0z M202 68v10 M194 80h16" fill="none" stroke="#B8432C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M50 298l24-24 M66 286l8 8" fill="none" stroke="#1F5C46" stroke-width="4" stroke-linecap="round"/>
+<path d="M204 270l-12 30 M192 300c-6 2-10-4-6-8" fill="none" stroke="#1F5C46" stroke-width="4" stroke-linecap="round"/>
+<ellipse cx="100" cy="170" rx="16" ry="20" fill="#1C2321"/>
+<ellipse cx="160" cy="170" rx="16" ry="20" fill="#1C2321"/>
+<circle cx="105" cy="163" r="5" fill="#FFFFFF"/>
+<circle cx="165" cy="163" r="5" fill="#FFFFFF"/>
+<path d="M104 214c14 14 38 14 52 0" fill="none" stroke="#1C2321" stroke-width="6" stroke-linecap="round"/>
+</svg>
+<div style="flex:1 1 380px;display:flex;flex-direction:column;gap:14px">
+<p style="font-size:14px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--accent)">Your guide</p>
+<h2 class="sec">Meet Naib, the Deputy.</h2>
+<p style="font-size:19px;line-height:1.5;color:#4A544F">"At this table, the kings are you."</p>
+<p style="font-size:16px;color:#4A544F">In Switzerland, he seats you with Mungg and Gian.</p>
+</div>
+</div>
+</section>
+
+<section id="lost" style="background:var(--ink);color:var(--cream);padding:88px 24px">
+<div class="wrap" style="display:flex;flex-direction:column;gap:32px">
+<div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px">
+<h2 style="font-size:46px">The Lost Tables</h2>
+<p style="font-size:17px;color:#B9C1BD">Forgotten games, back for one weekend each.</p>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px">
+<article class="lift" style="border:2px solid #3E4A46;border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:6px"><h3 style="font-size:24px">Ombre</h3><p style="font-size:14px;color:#B9C1BD">Spain · 1600s</p></article>
+<article class="lift" style="border:2px solid #3E4A46;border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:6px"><h3 style="font-size:24px">Triomphe</h3><p style="font-size:14px;color:#B9C1BD">France · 1500s</p></article>
+<article class="lift" style="border:2px solid #3E4A46;border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:6px"><h3 style="font-size:24px">Madiao</h3><p style="font-size:14px;color:#B9C1BD">China · Ming era</p></article>
+<article class="lift" style="border:2px solid var(--gold);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:6px"><h3 style="font-size:24px">The Nāʼib game</h3><p style="font-size:14px;color:#B9C1BD">Egypt · reconstructed</p></article>
+</div>
+</div>
+</section>
+</main>
+
+<footer id="app" style="background:var(--deep);color:var(--cream);padding:64px 24px 40px">
+<div class="wrap" style="display:flex;flex-wrap:wrap;gap:40px;justify-content:space-between;align-items:flex-end">
+<div style="display:flex;flex-direction:column;gap:16px">
+<h2 style="font-size:36px">Take the table with you.</h2>
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<span style="background:var(--cream);color:var(--deep);padding:14px 24px;border-radius:14px;font-weight:600">App Store · soon</span>
+<span style="background:var(--cream);color:var(--deep);padding:14px 24px;border-radius:14px;font-weight:600">Google Play · soon</span>
+</div>
+</div>
+<div style="flex:0 1 420px;min-width:0;display:flex;flex-direction:column;gap:10px">
+<p style="font-size:15px;color:#CFE0D7">Get told when your game arrives</p>
+<a class="btn" href="jass/support.html" style="align-self:flex-start;padding:13px 22px;font-size:15px">Contact us</a>
+</div>
+</div>
+<div class="wrap" style="margin-top:40px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font-size:13px;color:#9FC2B2">
+<p>© 2026 Naibo · Every card game is family</p>
+<p><a href="jass/support.html" style="color:#CFE0D7">Hilfe / Support</a> · <a href="jass/privacy.html" style="color:#CFE0D7">Datenschutz / Privacy Policy</a></p>
+</div>
+</footer>
+
+<script>
+(function () {
+  var games = [
+    { id: 'jass', slug: 'jass', title: 'Jass', region: 'Switzerland', badge: 'Live', live: true, mode: 'Schieber · to 1,000 · house rules on', top: 'Partner · invite', left: 'Mungg', right: 'Gian' },
+    { id: 'romme', slug: 'romme', title: 'Rommé', region: 'Germany · Austria', badge: 'Soon', mode: 'Coming after Jass', top: 'Friend', left: 'Friend', right: 'Friend' },
+    { id: 'klaverjas', slug: 'klaverjas', title: 'Klaverjas', region: 'Netherlands', badge: 'Soon', mode: 'Amsterdam or Rotterdam rules', top: 'Partner', left: 'Opponent', right: 'Opponent' },
+    { id: 'ombre', slug: 'lost/ombre', title: 'Ombre', region: 'Lost Table · Spain', badge: 'Event', mode: 'A 400-year-old classic, back for one weekend', top: 'Naib', left: 'Player', right: 'Player' }
+  ];
+  var $ = function (id) { return document.getElementById(id); };
+  var list = $('games'), hand = $('hand'), deal = $('deal'), picked = 'jass';
+
+  games.forEach(function (g) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'tile lift'; b.dataset.id = g.id;
+    b.innerHTML = '<span style="display:flex;flex-direction:column;gap:2px"><span style="font-family:Fredoka,sans-serif;font-size:22px;font-weight:600"></span><span style="font-size:14px;opacity:.8"></span></span><span class="badge"></span>';
+    b.children[0].children[0].textContent = g.title;
+    b.children[0].children[1].textContent = g.region;
+    b.children[1].textContent = g.badge;
+    if (g.live) b.children[1].classList.add('live');
+    b.addEventListener('click', function () { picked = g.id; render(false); });
+    list.appendChild(b);
+  });
+
+  for (var i = 0; i < 9; i++) {
+    var c = document.createElement('span');
+    c.className = 'deal';
+    c.style.cssText = 'width:62px;height:92px;margin-left:' + (i ? '-28px' : '0') + ';border-radius:9px;background:#FBF5E9;border:3px solid #F2B84B;box-shadow:0 4px 10px rgba(0,0,0,.25);transform:rotate(' + ((i - 4) * 6) + 'deg) translateY(' + (Math.abs(i - 4) * 4) + 'px);animation-delay:' + (i * 0.06) + 's';
+    hand.appendChild(c);
+  }
+
+  function render(dealt) {
+    var g = games.filter(function (x) { return x.id === picked; })[0];
+    Array.prototype.forEach.call(list.children, function (b) { b.setAttribute('aria-pressed', String(b.dataset.id === picked)); });
+    $('url').textContent = 'naibogames.com/' + g.slug;
+    $('gameTitle').textContent = g.title;
+    $('gameMode').textContent = g.mode;
+    $('seatTop').textContent = g.top; $('seatLeft').textContent = g.left; $('seatRight').textContent = g.right;
+    hand.style.display = dealt ? 'flex' : 'none';
+    deal.style.display = g.live ? '' : 'none';
+    deal.textContent = dealt ? 'Deal again' : 'Play as guest';
+    $('notify').style.display = g.live ? 'none' : '';
+  }
+
+  deal.addEventListener('click', function () {
+    render(false);
+    void hand.offsetWidth; // restart the deal animation
+    render(true);
+  });
+  render(false);
+})();
+</script>
+</body>
+</html>
